@@ -1,21 +1,27 @@
---Assignment: Fun with Functions
+--Assignment: Fun with Triggers
 --Author: Melvin Nkandu
 
--- Step 5 (Create UDF)
+-- Step 5
+-- Test
+-------------------------------------------------------
 
-CREATE FUNCTION dbo.fn_first_name
+INSERT INTO dbo.t_hello_world
 (
-@contact_name VARCHAR(100)
+my_message
 )
-RETURNS VARCHAR(50)
-AS
-BEGIN
+VALUES
+(
+'Hello World3'
+);
  
-RETURN LEFT(
-@contact_name,
-CHARINDEX(' ', @contact_name)-1
-)
+SELECT *
+FROM dbo.t_hello_world;
  
-END;
-GO
-----------------------------------
+UPDATE dbo.t_hello_world
+SET my_message = 'Hello World4'
+WHERE my_message = 'Hello World3';
+ 
+SELECT *
+FROM dbo.t_hello_world;
+------------------------------------------------------
+
